@@ -1,0 +1,54 @@
+import numpy as np
+from qiskit import QuantumCircuit
+import matplotlib.pyplot as plt
+
+from qGAN_tools import get_generator_circuit
+
+
+"""
+
+Pricing options:
+
+Calculate value at expiration then discount to determine its worth today
+
+1. Model price of underlying and other sources of uncertainty as random variables following stochastic processes
+
+2. Generate some large number of random price paths for the underlying from the above stochastic processes
+
+3. Calculat the option's payoff for each path and get expectation value of payoff as average over paths
+
+4. Discount expectation value to get today's fair value (using interest rates which themselves can change)
+
+
+Types of options:
+
+1. path-independent - depends only on the price at a given moment (price of underlying up to  exercise date is irrelevant)
+                            examples: European options, basket options
+
+2. path-independent - depend on price leading up to the exercise date
+                            examples: Barrier options, Asian options, Multi-asset barrier options
+
+                            
+path-independent options likely will not benefit from quantum computers, as they are fairly easy to calculate numerically
+
+
+
+Steps:
+
+1. load distribution (using qGAN possibly)
+2. get expectation value (using QAE)
+3. compute the payoff
+
+
+"""
+
+
+if __name__ == '__main__':
+
+    nqubits = 4  # Number of qubits in the circuit
+    k = 1        # Number of layers (each layer is nqubit CZ gates and nqubit Ry gates)
+    params = np.zeros((k, nqubits)) # k lists of 0, each with length nqubits
+
+    generator = get_generator_circuit(nqubits, k, params)
+
+    print(generator)
